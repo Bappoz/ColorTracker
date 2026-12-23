@@ -2,6 +2,9 @@
 
 #if defined(ESP_PLATFORM)
 #include "esp_timer.h"
+#elif defined(__wasm__)
+/// Fornecida por quem carrega o módulo; no navegador, `performance.now()`.
+extern "C" __attribute__((import_module("env"), import_name("now_us"))) double ecv_now_us();
 #else
 #include <chrono>
 #endif
@@ -11,6 +14,8 @@ namespace ecv {
 uint64_t micros() {
 #if defined(ESP_PLATFORM)
     return static_cast<uint64_t>(esp_timer_get_time());
+#elif defined(__wasm__)
+    return static_cast<uint64_t>(ecv_now_us());
 #else
     using clock = std::chrono::steady_clock;
     static const clock::time_point t0 = clock::now();

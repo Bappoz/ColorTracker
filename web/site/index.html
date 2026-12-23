@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Os olhos do robô de sumô</title>
+  <meta name="description" content="O mesmo código C++ que guia um robô de sumô, rodando no navegador: escolha uma cor e veja o robô seguir.">
+  <meta name="theme-color" content="#202225">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23202225'/%3E%3Cpath d='M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3' fill='none' stroke='%23ece8df' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23e5483b'/%3E%3C/svg%3E">
+  <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 data-t="heading"></h1>
+    <p data-t="lead"></p>
+    <nav>
+      <a href="https://github.com/Bappoz/ColorTracker" data-t="code"></a>
+      <button type="button" id="language" class="link"></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="eye">
+      <p id="hint" data-t="hint"></p>
+      <canvas id="picture" tabindex="0" role="img"></canvas>
+      <p id="message" role="status"></p>
+      <div id="sources">
+        <button type="button" id="camera"></button>
+        <span data-t="privacy"></span>
+      </div>
+      <canvas id="tape" role="img"></canvas>
+      <p id="legend"><span data-t="tape"></span></p>
+    </section>
+
+    <section id="mind">
+      <p id="state" aria-live="off"></p>
+      <p id="meaning"></p>
+
+      <div id="pair">
+      <figure>
+        <canvas id="mask" role="img"></canvas>
+        <figcaption data-t="mask"></figcaption>
+      </figure>
+
+      <figure id="robot">
+        <div class="wheel" id="left"><i></i></div>
+        <div class="body"><i></i></div>
+        <div class="wheel" id="right"><i></i></div>
+        <figcaption>
+          <span><b id="left-value"></b> <span data-t="left"></span></span>
+          <span><b id="right-value"></b> <span data-t="right"></span></span>
+        </figcaption>
+      </figure>
+      </div>
+
+      <div id="settings">
+        <label><input type="checkbox" id="roi" checked> <span data-t="roi"></span></label>
+        <p><span data-t="looked"></span> <b id="looked"></b><br><span data-t="time"></span> <b id="time"></b></p>
+        <label for="area" data-t="area"></label>
+        <input type="range" id="area" min="20" max="1500" step="20" value="60">
+      </div>
+    </section>
+  </main>
+  <noscript>Esta página precisa de JavaScript e WebAssembly. This page needs JavaScript and WebAssembly.</noscript>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

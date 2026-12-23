@@ -91,12 +91,17 @@ rpi-find:
     ./scripts/find_pi.sh
 
 fmt:
-    fd -e cpp -e hpp . include src platform apps tests -x clang-format -i
+    fd -e cpp -e hpp . include src platform apps tests web -x clang-format -i
 
 fmt-check:
-    fd -e cpp -e hpp . include src platform apps tests -x clang-format --dry-run --Werror
+    fd -e cpp -e hpp . include src platform apps tests web -x clang-format --dry-run --Werror
 
-# Build limpo com avisos como erro — o que o CI deveria rodar
+# Página de demonstração em WebAssembly, pronta em web/dist
+web:
+    ./web/build.sh
+    node web/smoke.mjs web/dist/ecv.wasm
+
+# Build limpo com avisos como erro — o que o CI roda
 strict:
     cmake -S . -B {{build_dir}}-strict -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_CXX_FLAGS="-Wall -Wextra -Wpedantic -Werror"

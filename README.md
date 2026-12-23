@@ -8,6 +8,10 @@ por cor, rastrear com ROI dinâmica e Kalman, e fechar a malha num PD que sai em
 PWM de ponte H. Rastreabilidade completa com o diagrama BPMN do projeto em
 [`docs/PIPELINE.md`](docs/PIPELINE.md).
 
+**[Experimente no navegador](https://bappoz.github.io/ColorTracker/)**: toque numa
+cor, na arena ou na sua câmera, e veja o robô seguir. É este mesmo código C++,
+compilado para WebAssembly (16 KB), e a imagem não sai do seu aparelho.
+
 ## Por que não OpenCV
 
 Num Raspberry Pi o OpenCV resolveria tudo isso em 30 linhas de Python. Num
@@ -20,7 +24,7 @@ sobre os pixels.
 ## Estado
 
 Roda de ponta a ponta em cena sintética e com webcam USB de verdade (YUYV 320x240
-a 30 fps, 722 µs de visão por frame com a ROI travada), com 35 testes verdes. O
+a 30 fps, 722 µs de visão por frame com a ROI travada), com 50 testes verdes. O
 PWM por sysfs compila mas nunca acionou uma ponte H; a camada ESP32 nunca passou
 por um `idf.py build` — ver o aviso em
 [`platform/esp32/README.md`](platform/esp32/README.md).
@@ -31,6 +35,16 @@ por um `idf.py build` — ver o aviso em
 just configure && just build && just test
 just bench                        # latência por estágio nesta máquina
 just sim --frames 60 --occlude 20,30   # pipeline completo, sem hardware
+```
+
+### No navegador
+
+`web/` tem a página de demonstração e uma ponte fina (`ecv_web.cpp`) para o mesmo
+pipeline do robô. O compilador é o Zig, que já traz tudo para WebAssembly:
+
+```bash
+pip install ziglang
+ZIG="python3 -m ziglang" just web     # página pronta em web/dist
 ```
 
 ### Com sua câmera

@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Format, warnings, tests, portability
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: extractions/setup-just@v3
+      - run: |
+          sudo apt-get update && sudo apt-get install -y fd-find ripgrep
+          sudo ln -s "$(command -v fdfind)" /usr/local/bin/fd
+          pipx install clang-format==21.1.8
+      - run: just fmt-check
+      - run: just strict
+      - run: just check-portability
+
+  web:
+    name: WebAssembly demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install ziglang==0.17.1
+      - run: ./web/build.sh
+        env:
+          ZIG: python3 -m ziglang
+      - run: node web/smoke.mjs web/dist/ecv.wasm

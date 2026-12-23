@@ -1,0 +1,75 @@
+@font-face {
+  font-family: Archivo;
+  src: url("archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --page: #202225;
+  --raised: #2b2e32;
+  --line: #474b50;
+  --text: #ece8df;
+  --soft: #b3b2ad;
+  /* Trocada pela cor que o robô está seguindo. */
+  --target: #ff6b5c;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; background: var(--page); color: var(--text); font: 1rem/1.45 Archivo, "Segoe UI", sans-serif; }
+
+header { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: .3rem 2rem; padding: 1.4rem 2rem 1.1rem; }
+h1 { font-size: 2.1rem; font-stretch: 78%; font-weight: 800; line-height: 1; }
+header p { max-width: 62ch; color: var(--soft); text-wrap: pretty; }
+nav { display: flex; gap: 1.25rem; white-space: nowrap; }
+
+a, .link { color: inherit; font: inherit; background: none; border: 0; padding: .3rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+a:hover, .link:hover { text-decoration-color: var(--target); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* A primeira coluna é tão larga quanto a imagem 4:3 que cabe na altura da tela. */
+main { display: grid; grid-template-columns: minmax(20rem, calc((100dvh - 19.5rem) * 4 / 3)) minmax(19rem, 34rem); gap: 2.5rem; padding: 0 2rem 1.5rem; }
+
+#picture { display: block; width: 100%; aspect-ratio: 4 / 3; background: #17181a; cursor: crosshair; touch-action: none; }
+#hint { padding-bottom: .5rem; font-weight: 650; }
+#message { min-height: 1.45em; padding-top: .35rem; color: #ffb3a8; }
+#message:empty { min-height: 0; padding: 0; }
+
+#sources { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .8rem 0; color: var(--soft); }
+#camera { padding: .55rem 1.1rem; border: 0; background: var(--text); color: var(--page); font: inherit; font-weight: 700; cursor: pointer; }
+#camera:hover { background: var(--target); }
+
+#tape { display: block; width: 100%; height: 3.25rem; background: var(--raised); }
+#legend { padding-top: .35rem; color: var(--soft); font-size: .92rem; text-wrap: pretty; }
+
+#state { color: var(--target); font-size: 3rem; font-weight: 800; font-stretch: 72%; line-height: 1; }
+#meaning { min-height: 4.5rem; padding-top: .5rem; color: var(--soft); text-wrap: pretty; }
+#pair { display: flex; flex-wrap: wrap; align-items: start; gap: 1.25rem 2rem; margin-top: .9rem; }
+#pair figure:first-child { flex: 1 1 15rem; max-width: 19rem; }
+#mask { display: block; width: 100%; aspect-ratio: 4 / 3; background: #101112; image-rendering: pixelated; }
+figcaption { padding-top: .4rem; color: var(--soft); font-size: .92rem; }
+
+/* O robô visto de cima; as rodas rolam na velocidade que a visão mandou. */
+#robot { display: grid; grid-template-columns: 1.5rem 5.5rem 1.5rem; gap: .3rem; align-items: center; }
+#robot .body { height: 5.5rem; background: var(--raised); border-top: 5px solid var(--target); display: grid; place-items: start center; padding-top: .55rem; }
+#robot .body i { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #101112; border: 3px solid var(--text); }
+.wheel { height: 4.6rem; overflow: hidden; background: #101112; }
+.wheel i { display: block; height: calc(100% + 24px); margin-top: -12px; background: repeating-linear-gradient(var(--soft) 0 4px, transparent 4px 12px); will-change: transform; }
+#robot figcaption { grid-column: 1 / -1; display: grid; width: 12rem; font-variant-numeric: tabular-nums; }
+#robot b { display: inline-block; min-width: 3.4rem; color: var(--text); font-size: 1.25rem; }
+
+#settings { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+#settings p { padding: .4rem 0 .8rem 1.8rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+#settings b { color: var(--text); }
+label { cursor: pointer; }
+input { accent-color: var(--target); }
+input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin-right: .3rem; vertical-align: -.2rem; }
+input[type="range"] { display: block; width: 100%; height: 2rem; }
+
+@media (max-width: 900px) {
+  header { grid-template-columns: 1fr; padding: 1.1rem 1.1rem .9rem; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 0 1.1rem 1.5rem; }
+  #meaning { min-height: 3rem; }
+}
