@@ -120,3 +120,8 @@ rápida que calcular HSV por pixel, e a ROI dinâmica dá **4,1x**. Memória
 estática total: **98 KB**. Detalhes e ressalvas em
 [`docs/PIPELINE.md`](docs/PIPELINE.md#orçamento-de-tempo-e-memória) — esses
 números são do laptop, não do alvo embarcado.
+
+## Licença
+
+Código sob a licença [MIT](LICENSE). A fonte da página segue a licença em
+[`archivo.LICENSE.txt`](web/site/archivo.LICENSE.txt).
