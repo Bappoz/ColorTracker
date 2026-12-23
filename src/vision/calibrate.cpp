@@ -40,8 +40,16 @@ uint8_t percentile(const uint32_t hist[256], uint32_t total, float p) {
 
 Rect clamp_roi(const ImageView& img, const Rect& r) {
     Rect c = r;
-    if (c.x < 0) c.x = 0;
-    if (c.y < 0) c.y = 0;
+    // Cortar a origem encurta o recorte; senão ele cresceria para dentro da
+    // imagem e mediria pixels que ninguém selecionou.
+    if (c.x < 0) {
+        c.w = static_cast<int16_t>(c.w + c.x);
+        c.x = 0;
+    }
+    if (c.y < 0) {
+        c.h = static_cast<int16_t>(c.h + c.y);
+        c.y = 0;
+    }
     if (c.x > img.width) c.x = static_cast<int16_t>(img.width);
     if (c.y > img.height) c.y = static_cast<int16_t>(img.height);
     if (c.x + c.w > img.width) c.w = static_cast<int16_t>(img.width - c.x);

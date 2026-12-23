@@ -374,6 +374,25 @@ ECV_TEST(roi_recorta_sem_copiar_e_converte_coordenadas) {
     CHECK_EQ(static_cast<int>(roi.roi().bottom()), 240);
 }
 
+ECV_TEST(calibrar_na_borda_mede_so_o_que_esta_no_recorte) {
+    // Faixa azul de 4 px à esquerda, verde no resto. O recorte começa 6 px fora
+    // da imagem e só alcança o azul.
+    constexpr int kSide = 32;
+    static uint8_t rgb[kSide * kSide * 3];
+    for (int i = 0; i < kSide * kSide; ++i) {
+        const bool blue = i % kSide < 4;
+        rgb[i * 3] = 20;
+        rgb[i * 3 + 1] = blue ? 20 : 200;
+        rgb[i * 3 + 2] = blue ? 200 : 20;
+    }
+    const ImageView img{rgb, kSide, kSide, kSide * 3, PixelFormat::kRgb888};
+    static CalibrationWorkspace ws;
+    const CalibrationResult r = estimate_hsv_range(img, Rect{-6, -6, 10, 10}, ws);
+    CHECK_EQ(r.samples, 16u);  // 4 x 4, e não 10 x 10
+    CHECK(in_range(rgb_to_hsv(Rgb{20, 20, 200}), r.range));
+    CHECK(!in_range(rgb_to_hsv(Rgb{20, 200, 20}), r.range));
+}
+
 ECV_TEST(linescan_localiza_a_faixa_branca_e_o_lado) {
     sim::SceneConfig cfg;
     cfg.width = 320;
